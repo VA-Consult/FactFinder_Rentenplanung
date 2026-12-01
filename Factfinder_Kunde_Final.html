@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Vorsorgeplanung · Ihre Angaben</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b7f4b'/%3E%3Cpath d='M9 16 L14 21 L24 10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f4ef;--surface:#fff;--surface2:#f0eee7;--text:#1f1e1b;--muted:#6b6a64;--border:#e2e0d8;--accent:#185FA5;--accent-fg:#fff;--pos:#1b7f4b;--neg:#c0392b;--warnbg:#fff4d6;--warnfg:#6b4a00;--infobg:#e8f1fa;--shadow:0 1px 2px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--surface:#222220;--surface2:#2b2b28;--text:#ecebe4;--muted:#a3a198;--border:#3a3a37;--accent:#5aa2e6;--accent-fg:#0b1a2a;--pos:#4fc58a;--neg:#ef7b6e;--warnbg:#3a3015;--warnfg:#f0d68a;--infobg:#1b2a3a;--shadow:none}}
+.th{display:flex;gap:8px;align-items:center;margin-left:auto}.th span{font-size:12px;color:var(--muted)}
+.th button{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid var(--border);cursor:pointer}
+.th button.on{border-color:var(--text);box-shadow:0 0 0 2px var(--surface) inset}
+:root[data-theme=hell]{--bg:#f5f4ef;--surface:#fff;--surface2:#f0eee7;--text:#1f1e1b;--muted:#6b6a64;--border:#e2e0d8;--accent:#185FA5;--accent-fg:#fff;--pos:#1b7f4b;--neg:#c0392b;--warnbg:#fff4d6;--warnfg:#6b4a00;--infobg:#e8f1fa}
+:root[data-theme=sand]{--bg:#f6efe3;--surface:#fffaf1;--surface2:#efe5d3;--text:#2b2318;--muted:#75664e;--border:#e0d3bb;--accent:#9a5b12;--accent-fg:#fff;--pos:#1b7f4b;--neg:#b23a2b;--warnbg:#fbe9c0;--warnfg:#6b4a00;--infobg:#f3e8d2}
+:root[data-theme=meer]{--bg:#eaf3f8;--surface:#fff;--surface2:#dcebf3;--text:#14303f;--muted:#4f6b7a;--border:#c6dbe7;--accent:#0b6e99;--accent-fg:#fff;--pos:#1b7f4b;--neg:#c0392b;--warnbg:#fff4d6;--warnfg:#6b4a00;--infobg:#d9ecf6}
+:root[data-theme=salbei]{--bg:#eef3ec;--surface:#fff;--surface2:#e1ebde;--text:#1d2b1f;--muted:#586b5b;--border:#cddac9;--accent:#2f7a4a;--accent-fg:#fff;--pos:#1b7f4b;--neg:#c0392b;--warnbg:#fff4d6;--warnfg:#6b4a00;--infobg:#e0eedf}
+:root[data-theme=dunkel]{--bg:#171715;--surface:#222220;--surface2:#2b2b28;--text:#ecebe4;--muted:#a3a198;--border:#3a3a37;--accent:#5aa2e6;--accent-fg:#0b1a2a;--pos:#4fc58a;--neg:#ef7b6e;--warnbg:#3a3015;--warnfg:#f0d68a;--infobg:#1b2a3a;--shadow:none}
+*{box-sizing:border-box}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{max-width:1180px;margin:0 auto;padding:16px 16px 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px}
+#who{margin-left:auto;font-size:14px;color:var(--muted)}
+#who b{color:var(--text);font-weight:600}
+.dirty{color:var(--warnfg);background:var(--warnbg);border-radius:6px;padding:1px 8px;font-size:12px;margin-left:6px}
+#app{max-width:1180px;margin:0 auto;padding:0 16px 90px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}
+@media(max-width:760px){#app{grid-template-columns:1fr}#nav{display:flex;overflow-x:auto;gap:4px}}
+#nav{position:sticky;top:8px;align-self:start}
+.st{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 10px;margin:0 0 2px;font:inherit;color:var(--muted);cursor:pointer;white-space:nowrap}
+.st:hover{background:var(--surface2)}
+.st.on{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:var(--shadow);font-weight:600}
+.st .no{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none}
+.st.ok .no{background:var(--pos);border-color:var(--pos);color:#fff}
+.st.part .no{border-color:var(--warnfg);color:var(--warnfg)}
+main{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);min-height:420px}
+main h2{font-size:18px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 16px}
+.f{margin:0 0 12px}
+.f>label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 3px}
+.h{font-size:12px;color:var(--muted);margin-top:3px}
+.fh{font-size:12px;color:var(--muted);margin-top:2px;min-height:15px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 9px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.u{position:relative}.u input{padding-right:46px}.u span{position:absolute;right:10px;top:8px;font-size:12.5px;color:var(--muted);pointer-events:none}
+.card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:0 0 12px;background:var(--surface2)}
+.card .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.card .top input{font-weight:600}
+.card .tag{font-size:11.5px;color:var(--muted);white-space:nowrap}
+button,.btn{font:inherit;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 13px;cursor:pointer}
+button:hover{background:var(--surface2)}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+button.pri:hover{filter:brightness(1.08)}
+button.x{padding:3px 9px;color:var(--neg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.chk input{width:auto}
+.note{border-radius:8px;padding:9px 12px;font-size:13.5px;margin:0 0 12px;background:var(--infobg)}
+.note.warn{background:var(--warnbg);color:var(--warnfg)}
+.note.ok{background:color-mix(in srgb,var(--pos) 14%,transparent);color:var(--pos)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
+.kpi div{background:var(--surface2);border-radius:10px;padding:10px 12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi b{font-size:18px}
+.hint{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px;margin:0 0 6px;font-size:13.5px;cursor:pointer;background:var(--warnbg);color:var(--warnfg)}
+.hint.info{background:var(--infobg);color:var(--text)}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;z-index:5}
+#bar .in{max-width:1180px;width:100%;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.foot{font-size:12px;color:var(--muted);max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.unk{font-size:12px;color:var(--muted);margin:2px 0 0}.unk input{width:auto}
+.li{display:flex;gap:10px;margin:0 0 9px;font-size:14px}.li b{font-weight:600}
+details{font-size:13px;color:var(--muted);margin:0 0 12px}summary{cursor:pointer}
+.bar{height:4px;border-radius:2px;background:var(--surface2);margin-top:6px}.bar div{height:4px;border-radius:2px;width:0}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--surface2);border-radius:8px;padding:6px 10px;display:block;word-break:break-all}
+.err{font-size:12.5px;color:var(--neg);min-height:16px;margin-top:4px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin:0 0 6px;background:var(--surface)}
+.list li:hover{background:var(--surface2)}
+.list .m{color:var(--muted);font-size:12.5px;margin-left:auto}
+@media print{#bar,#nav{display:none}}
+</style></head>
+<body>
+<header>
+  <h1 id="h1">Factfinder</h1><span class="sub" id="sub">Datenerfassung für die Rentenplanung Schweiz</span>
+  <span id="who"></span>
+</header>
+<div id="app"><nav id="nav" aria-label="Schritte"></nav><main id="main"></main></div>
+<div id="bar"><div class="in">
+  <button id="b-prev">← Zurück</button><button id="b-next" class="pri">Weiter →</button>
+  <span class="sp"></span>
+  <button id="b-save" class="pri" title="Speichert im gewählten Ordner oder als Download">Speichern (JSON)</button>
+</div></div>
+<div class="foot" id="foot">Der Factfinder erfasst Daten für die Rentenplanung. Er rechnet nicht und ersetzt keine Beratung. Alle Eingaben bleiben in Deinem Browser und in den von Dir gespeicherten Dateien.</div>
+
+<script>
+'use strict';
+var MODE='kunde';
+var KUNDE=MODE==='kunde';
+var MAIL_TO='';/* E-Mail-Adresse des Beraters, z. B. 'beratung@example.ch' */
+function D(a,b){return KUNDE?b:a}
+var APP='Rentenplanung Schweiz';
+var CANTONS=[['AG','Aargau'],['AR','Appenzell Ausserrhoden'],['AI','Appenzell Innerrhoden'],['BL','Basel-Landschaft'],['BS','Basel-Stadt'],['BE','Bern'],['FR','Freiburg'],['GE','Genf'],['GL','Glarus'],['GR','Graubünden'],['JU','Jura'],['LU','Luzern'],['NE','Neuenburg'],['NW','Nidwalden'],['OW','Obwalden'],['SH','Schaffhausen'],['SZ','Schwyz'],['SO','Solothurn'],['SG','St. Gallen'],['TI','Tessin'],['TG','Thurgau'],['UR','Uri'],['VD','Waadt'],['VS','Wallis'],['ZG','Zug'],['ZH','Zürich']];
+var CIVIL=[['single','Alleinstehend / ledig / geschieden / verwitwet'],['married','Verheiratet'],['divorcing','In Scheidung (wird wie alleinstehend gerechnet)'],['partnership','Eingetragene Partnerschaft'],['concubinage','Konkubinat (getrennt veranlagt)']];
+var CONF=[['none','Keine / andere'],['ref','Reformiert'],['rk','Römisch-katholisch'],['ck','Christkatholisch']];
+var CATS=['Wohnen','Mobilität','Ernährung','Gesundheit','Freizeit','Versicherungen','Kommunikation','Sonstiges'];
+var AT={
+ bank:{l:'Bankguthaben, Konti, Bargeld',n:'Bankguthaben',g:0},
+ wp:{l:'Wertschriften (Aktien, Obligationen, Fonds/ETF)',n:'Wertschriften',g:3},
+ krypto:{l:'Kryptowährungen / digitale Vermögenswerte',n:'Kryptowährungen / digitale Vermögenswerte',g:0},
+ lv:{l:'Lebens-/Rentenversicherung (Rückkaufswert)',n:'Lebens-/Rentenversicherung',g:1},
+ s3a:{l:'Säule 3a (gebundene Selbstvorsorge)',n:'Säule 3a',g:0},
+ pk:{l:'Pensionskasse / Freizügigkeitskonto (2. Säule)',n:'Pensionskasse',g:0},
+ immo:{l:'Liegenschaft (Eigenheim, Ferienwohnung, Renditeobjekt)',n:'Liegenschaft',g:1},
+ fz:{l:'Motorfahrzeuge (Steuerwert)',n:'Motorfahrzeuge',g:0},
+ geschaeft:{l:'Geschäftsvermögen / nicht kotierte Beteiligungen',n:'Geschäftsvermögen / nicht kotierte Beteiligungen',g:0},
+ erbe:{l:'Anwartschaft / Erbe (erwartet)',n:'Anwartschaft / Erbe',g:0},
+ scheid:{l:'Auszahlung in Folge Scheidung (erwartet)',n:'Auszahlung in Folge Scheidung',g:0},
+ uebrig:{l:'Übrige Vermögenswerte (Wertsachen, Schmuck, Kunst, Forderungen, Erbanteile)',n:'Übrige Vermögenswerte',g:0}
+};
+var DT={hypo:{l:'Hypothek',n:'Hypothek'},leasing:{l:'Leasing',n:'Leasing'},konsum:{l:'Konsumkredit / Privatkredit',n:'Konsumkredit'},andere:{l:'Andere Schulden (Kreditkarte, Steuern, Darlehen …)',n:'Andere Schulden'}};
+var PAL=['#2a78d6','#1baf7a','#d9822b','#8b4fb8','#e34948','#4aa3b5','#c8a21b','#d0589a','#5f7d2f','#7a6a58'];
+var DEF_BUDGET=[[6,'Wohnung (Miete / Nebenkosten, ohne Hypothekarzins)','Wohnen','monthly',false],[7,'Steuern (wird in den Szenarien berechnet)','Sonstiges','monthly',true],[8,'Lebenshaltung','Ernährung','monthly',false],[9,'Auto + Mobilität','Mobilität','monthly',false],[10,'Unterhalt Auto','Mobilität','yearly',false],[11,'Benzin','Mobilität','monthly',false],[12,'Telefon / www / Medien','Kommunikation','monthly',false],[13,'Strom','Wohnen','monthly',false],[14,'AHV / 3. Säule','Versicherungen','monthly',false],[15,'Kasko','Versicherungen','yearly',false],[16,'SERAFE','Kommunikation','yearly',false],[17,'Weitere Sachversicherungen','Versicherungen','yearly',false],[18,'Reparaturen Haus & Garten','Wohnen','yearly',false],[19,'Diverses (Kleider, Schuhe, Kosmetik, Geschenke, Luxus)','Freizeit','monthly',false],[20,'Krankenkasse','Gesundheit','monthly',false],[21,'Ferien / Freizeit','Freizeit','monthly',false],[22,'Ausgaben Kinder und anderes','Sonstiges','monthly',false],[23,'Sparen','Sonstiges','monthly',false]];
+var DEF_SETTINGS={year:2026,retRateEternal:4.5,calcRate:5,upkeepRate:0.9,burdenQuote:33.333,ahvMax:2560,taxFactor:100,churchPct:5,taxableYield:1.5,deductGeneral:5000,upkeepDeductPct:20,emwEndYear:2029,taxOverridePct:'',upkeepBase:'hypo',upkeepFix:'',capTaxFlat:''};
+var STEPS=[
+ {id:'start',t:'Start'},{id:'haushalt',t:'Haushalt'},{id:'pension',t:'Pensionierung & AHV'},{id:'vorsorge',t:'Vorsorge (PK, 3a)'},
+ {id:'vermoegen',t:'Vermögen'},{id:'immo',t:'Liegenschaften'},{id:'kredite',t:'Kredite & Schulden'},{id:'budget',t:'Budget'},
+ {id:'unterlagen',t:'Unterlagen'},KUNDE?{id:'abschluss',t:'Abschluss'}:{id:'check',t:'Prüfen & Speichern'}];
+var S=null, step=0, dirHandle=null, dirList=null;
+
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return (n<10?'0':'')+n}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"'")}
+function chf(n){return 'CHF '+fmt(n)}
+function isNum(v){return v!=='' && v!=null && !isNaN(Number(v))}
+function N(v){return isNum(v)?Number(v):0}
+
+function newState(){
+ return {base:null,dirty:false,nextId:100,
+  profile:{name:'',age:'',retireAge:65,lifeAge:95,civil:'single',partnerAge:'',confession:'none',plz:'',ort:'',canton:'',birth1:'',birth2:'',confession2:'none'},
+  pension:{ahv1:'',ahv2:'',ahv2Start:'',inMode:'pay',ahv1Age:'',ahv2Age:''},
+  budget:DEF_BUDGET.map(function(r){return {id:r[0],name:r[1],cat:r[2],period:r[3],amount:0,tax:r[4]}}),
+  assets:[],debts:[],incomes:[],ff:{unterlagen:{},na:{},notiz:'',unknown:{},quelle:'',p2:false},fileName:''};
+}
+function maxId(o){var m=0;['budget','assets','debts','incomes'].forEach(function(k){(o[k]||[]).forEach(function(x){if(typeof x.id==='number'&&x.id>m)m=x.id})});return m}
+function loadObj(o){
+ if(!o||typeof o!=='object'||!o.profile) throw new Error('Keine gültige Kundendatei der Rentenplanung (Block «profile» fehlt).');
+ var s=newState();
+ s.base=clone(o);
+ s.profile=Object.assign({},s.profile,clone(o.profile));
+ s.pension=Object.assign({},s.pension,clone(o.pension||{}));
+ s.budget=clone(o.budget||[]);s.assets=clone(o.assets||[]);s.debts=clone(o.debts||[]);s.incomes=clone(o.incomes||[]);
+ var f=o.factfinder||{};
+ s.ff={unterlagen:clone(f.unterlagen||{}),na:clone(f.na||{}),notiz:f.notiz||'',unknown:clone(f.unknown||{}),quelle:f.quelle||'',p2:!!f.p2};
+ s.nextId=Math.max(+o.nextId||0,maxId(o)+1,100);
+ if(!s.profile.name&&o.meta&&o.meta.name)s.profile.name=o.meta.name;
+ S=s;S.dirty=false;
+}
+function hasP2(){return ['married','partnership','concubinage'].indexOf(S.profile.civil)>=0||!!S.ff.p2||!!S.profile.birth2||isNum(S.profile.partnerAge)||S.assets.some(function(a){return a.person==='p2'})||N(S.pension.ahv2)>0}
+function parseMonth(v){
+ v=String(v||'').trim();if(!v)return '';
+ var m=v.match(/^(\d{1,2})\s*[\/.\-\s]\s*(\d{4})$/);if(m){var mo=+m[1],y=+m[2];return(mo>=1&&mo<=12)?y+'-'+pad(mo):null}
+ m=v.match(/^(\d{4})-(\d{1,2})$/);if(m){var mo2=+m[2];return(mo2>=1&&mo2<=12)?m[1]+'-'+pad(mo2):null}
+ return null;
+}
+function dispMonth(ym){var m=String(ym||'').match(/^(\d{4})-(\d{2})$/);return m?m[2]+' / '+m[1]:(ym||'')}
+function ageFrom(ym){
+ var m=String(ym||'').match(/^(\d{4})-(\d{2})$/);if(!m)return '';
+ var n=new Date(),a=n.getFullYear()-(+m[1]);if(n.getMonth()+1<+m[2])a--;return a>=0&&a<130?a:'';
+}
+function immos(){return S.assets.filter(function(a){return a.type==='immo'})}
+
+/* ---------- Eingabe-Helfer ---------- */
+function B(o,id,k,t,rr){return 'data-o="'+o+'"'+(id!=null?' data-id="'+id+'"':'')+' data-k="'+k+'" data-t="'+t+'"'+(rr?' data-rr="1"':'')}
+function fld(label,ctl,hint){return '<div class="f"><label>'+label+'</label>'+ctl+(hint?'<div class="h">'+hint+'</div>':'')+'</div>'}
+function tIn(o,obj,k,id,ph){return '<input type="text" '+B(o,id,k,'text')+' value="'+esc(obj[k])+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>'}
+function mIn(o,obj,k,ph){return '<input type="text" '+B(o,null,k,'month')+' value="'+esc(dispMonth(obj[k]))+'" placeholder="'+(ph||'MM / JJJJ')+'" inputmode="numeric">'}
+function nIn(o,obj,k,id,unit,showChf){
+ var v=obj[k],key=o+'.'+(id==null?'':id)+'.'+k,uk=!!(S.ff.unknown&&S.ff.unknown[key]),money=(unit==='CHF'||unit==='CHF/Mt.');
+ return '<div class="u"><input type="number" step="any" inputmode="decimal" '+B(o,id,k,'num')+' value="'+esc(v)+'"'+(uk?' disabled':'')+'>'+(unit?'<span>'+unit+'</span>':'')+'</div>'+(showChf?'<div class="fh">'+(isNum(v)&&v!==''?chf(v):'')+'</div>':'')+(money?'<label class="chk unk"><input type="checkbox" data-unk="'+key+'"'+(uk?' checked':'')+'> weiss ich nicht</label>':'');
+}
+function sel(o,obj,k,opts,id,rr,cur){
+ var v=cur!==undefined?cur:obj[k];
+ return '<select '+B(o,id,k,'sel',rr)+'>'+opts.map(function(p){return '<option value="'+esc(p[0])+'"'+(String(p[0])===String(v==null?'':v)?' selected':'')+'>'+esc(p[1])+'</option>'}).join('')+'</select>';
+}
+function chk(o,obj,k,label,id,rr){return '<label class="chk"><input type="checkbox" '+B(o,id,k,'bool',rr)+(obj[k]?' checked':'')+'> '+label+'</label>'}
+function secH(t,lead){return '<h2>'+t+'</h2>'+(lead?'<p class="lead">'+lead+'</p>':'')}
+function personOpts(){var o=[['p1','Person 1']];if(hasP2())o.push(['p2','Person 2']);return o}
+
+/* ---------- Schritte ---------- */
+function vStart(){
+ if(KUNDE)return vStartK();
+ var h=secH('Willkommen','Geführte Erfassung der Eckdaten für die Rentenplanung. Die Datei ist direkt in der Rentenplanung ladbar.');
+ h+='<div class="row" style="margin-bottom:14px"><button class="pri" data-act="new">＋ Neuer Kunde</button><button data-act="open">Datei öffnen (.json / .ffenc) …</button>'+(window.showDirectoryPicker?'<button data-act="dir">Ordner wählen …</button>':'')+'<input type="file" id="fi" accept=".json,.ffenc,application/json" style="display:none"></div>';
+ h+='<div class="note">Aktuell: <b>'+(S.profile.name?esc(S.profile.name):'neuer, noch unbenannter Kunde')+'</b>'+(S.base?' (aus Datei geladen)':'')+'.</div>';
+ var dr=null;try{dr=JSON.parse(localStorage.getItem('ff_draft')||'null')}catch(e){}
+ if(dr&&dr.obj&&dr.obj.profile&&!S.dirty&&!S.base&&!S.profile.name){h+='<div class="note warn">Ungespeicherter Entwurf vorhanden: <b>'+esc(dr.obj.profile.name||'ohne Name')+'</b> ('+esc(dr.ts||'')+') <button data-act="draft" style="margin-left:8px">Entwurf wiederherstellen</button></div>'}
+ if(dirHandle){
+  h+='<h2 style="margin-top:18px;font-size:16px">Kunden im Ordner «'+esc(dirHandle.name)+'»</h2>';
+  if(!dirList)h+='<p class="lead">Wird gelesen …</p>';
+  else if(!dirList.length)h+='<p class="lead">Keine Kundendateien der Rentenplanung gefunden.</p>';
+  else h+='<ul class="list">'+dirList.map(function(x,i){return '<li><b>'+esc(x.name)+'</b><span class="m">'+esc(x.local||x.savedAt)+(x.app2?' · '+esc(x.app2):'')+'</span><button data-act="pick" data-i="'+i+'">Öffnen</button></li>'}).join('')+'</ul>';
+ }
+ h+='<h2 style="margin-top:18px;font-size:16px">So kommen die Daten in die Rentenplanung</h2><ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px"><li>Hier erfassen und «Speichern (JSON)» wählen, am besten im selben Ordner wie die übrigen Kundendateien.</li><li>In der Rentenplanung: Tab «Kunden» → «Wiederherstellen» → «Einzelne Dateien einlesen» (oder Ordner wählen).</li><li>Kunde auswählen und «Laden».</li></ol>';
+ return h;
+}
+function vHaushalt(){
+ var p=S.profile,h=secH('Haushalt','Wer plant, wo wohnt der Haushalt? Alle Felder sind optional und lassen sich später ergänzen.');
+ h+='<div class="grid">';
+ h+=fld('Name / Bezeichnung des Haushalts',tIn('profile',p,'name',null,'z. B. Familie Muster'),D('Wird als Kundenname in der Rentenplanung geführt.',''));
+ h+=fld('Zivilstand',sel('profile',p,'civil',CIVIL,null,true),D('Bei Verheiratet, Eingetragener Partnerschaft oder Konkubinat erscheinen die Felder für Person 2 (hier, bei AHV und Pensionskasse).','Bei Verheiratet, Eingetragener Partnerschaft oder Konkubinat erscheinen zusätzlich die Felder für Person 2 (hier, bei AHV und Pensionskasse).'));
+ h+='</div>';
+ h+='<label class="chk" style="margin:4px 0 10px"><input type="checkbox" data-p2="1"'+(hasP2()?' checked':'')+((hasP2()&&!S.ff.p2)?' disabled':'')+'> '+D('Zweite Person im Haushalt erfassen (Partner/in)','Es gibt eine zweite Person im Haushalt (Partner/in), die ich mit erfassen möchte')+'</label>';
+ h+='<div class="grid">';
+ h+=fld('Geburtsmonat Person 1',mIn('profile',p,'birth1'),'Setzt das Alter automatisch.');
+ h+=fld('Alter heute (Person 1)','<div class="u"><input id="age1" type="number" step="any" '+B('profile',null,'age','num')+' value="'+esc(p.age)+'"'+(p.birth1?' readonly':'')+'><span>Jahre</span></div>');
+ h+=fld('Konfession Person 1 (Kirchensteuer)',sel('profile',p,'confession',CONF));
+ h+='</div>';
+ if(hasP2()){
+  h+='<div class="grid">';
+  h+=fld('Geburtsmonat Person 2',mIn('profile',p,'birth2'),'Bestimmt den AHV-Beginn von Person 2.');
+  h+=fld('Alter heute (Person 2)','<div class="u"><input id="age2" type="number" step="any" '+B('profile',null,'partnerAge','num')+' value="'+esc(p.partnerAge)+'"'+(p.birth2?' readonly':'')+'><span>Jahre</span></div>');
+  h+=fld('Konfession Person 2 (Kirchensteuer)',sel('profile',p,'confession2',CONF));
+  h+='</div>';
+ }
+ h+='<h2 style="font-size:16px;margin-top:6px">Wohnort (für die Steuerberechnung)</h2><div class="grid">';
+ h+=fld('Postleitzahl',tIn('profile',p,'plz',null,'z. B. 5622'));
+ h+=fld('Ort (optional)',tIn('profile',p,'ort'));
+ h+=fld('Steuerkanton',sel('profile',p,'canton',[['','– bitte wählen –']].concat(CANTONS.map(function(c){return [c[0],c[1]+' ('+c[0]+')']}))));
+ h+='</div>';
+ return h;
+}
+function vPension(){
+ var p=S.profile,q=S.pension,mx=(S.base&&S.base.settings&&S.base.settings.ahvMax)||DEF_SETTINGS.ahvMax;
+ var h=secH('Pensionierung & AHV','Planungsrahmen, AHV-Renten und weitere Einkünfte.');
+ h+='<div class="grid">';
+ h+=fld('Pensionierungsalter',nIn('profile',p,'retireAge',null,'Jahre'));
+ h+=fld('Planungshorizont bis Alter',nIn('profile',p,'lifeAge',null,'Jahre'),'Kapital soll bis dahin reichen.');
+ h+=fld('AHV-Beträge erfasst als',sel('pension',q,'inMode',[['pay','Betrag pro Auszahlung (13 Auszahlungen pro Jahr)'],['avg','Durchschnitt pro Monat (Jahresrente ÷ 12)']]));
+ h+='</div><div class="grid">';
+ h+=fld('AHV-Altersrente Person 1',nIn('pension',q,'ahv1',null,'CHF/Mt.'),'Laut Rentenvorausberechnung (ahv-iv.ch). Maximalrente aktuell '+fmt(mx)+' pro Monat.');
+ h+=fld('AHV-Alter Person 1 (optional)',nIn('pension',q,'ahv1Age',null,'Jahre'),D('Leer = Standard der Rentenplanung (Referenzalter 65).','Leer = Referenzalter 65.'));
+ h+='</div>';
+ if(hasP2()){
+  h+='<div class="grid">';
+  h+=fld('AHV Person 2: Betrag bis zur Ehepaarrente',nIn('pension',q,'ahv2',null,'CHF/Mt.'),'Betrag, der zur Rente von Person 1 hinzukommt (Summe auf 150 % der Maximalrente plafoniert).');
+  h+=fld('AHV-Alter Person 2 (optional)',nIn('pension',q,'ahv2Age',null,'Jahre'),D('Leer = Standard der Rentenplanung (Referenzalter 65).','Leer = Referenzalter 65.'));
+  h+=fld('Beginn AHV Person 2 manuell (optional)',mIn('pension',q,'ahv2Start'),'Überschreibt die automatische Berechnung.');
+  h+='</div>';
+ }
+ h+='<h2 style="font-size:16px;margin-top:6px">Weitere Einkünfte</h2><p class="lead">Z. B. Nebenerwerb, Leibrenten, Lebensversicherungsrenten. Mieteinnahmen erfassen Sie bei der Liegenschaft, Pensionskassenrenten bei der Pensionskasse.</p>';
+ S.incomes.forEach(function(x){
+  h+='<div class="card"><div class="top">'+tIn('incomes',x,'name',x.id)+'<button class="x" data-act="del" data-o="incomes" data-id="'+x.id+'" title="Entfernen">×</button></div><div class="grid">';
+  h+=fld('Betrag p. a. (brutto)',nIn('incomes',x,'amount',x.id,'CHF',true));
+  h+=fld('Ab Alter',nIn('incomes',x,'fromAge',x.id,'J.'));
+  h+=fld('Bis Alter (leer = lebenslang)',nIn('incomes',x,'toAge',x.id,'J.'));
+  h+='</div>'+chk('incomes',x,'taxable','Steuerbar',x.id)+'</div>';
+ });
+ h+='<button data-act="addInc">+ Einkunft hinzufügen</button>';
+ return h;
+}
+function assetCard(a){
+ var d=AT[a.type]||{l:a.type},h='<div class="card"><div class="top">'+tIn('assets',a,'name',a.id)+'<span class="tag">'+esc(d.l.split(' (')[0])+'</span><button class="x" data-act="del" data-o="assets" data-id="'+a.id+'" title="Entfernen">×</button></div>';
+ h+='<div class="grid">';
+ var t=a.type;
+ if(t==='pk'){
+  h+=fld('Altersguthaben bei Pensionierung',nIn('assets',a,'value',a.id,'CHF',true),'Gemäss Vorsorgeausweis, inkl. überobligatorischem Teil.');
+  h+=fld('Altersrente p. a. bei Pensionierung',nIn('assets',a,'rente',a.id,'CHF',true),'Gemäss Vorsorgeausweis.');
+  h+=fld('Gehört zu',sel('assets',a,'person',personOpts(),a.id));
+ }else if(t==='s3a'){
+  h+=fld('Wert heute',nIn('assets',a,'value',a.id,'CHF',true));
+  h+=fld('Wertentwicklung p. a. bis Pensionierung',nIn('assets',a,'growth',a.id,'%'));
+  h+=fld('Gehört zu',sel('assets',a,'person',personOpts(),a.id));
+  var io=[['','nicht verpfändet']].concat(immos().map(function(x){return [String(x.id),x.name]}));
+  var cur=a.pledgedTo?String(a.pledgedTo):(a.pledged?'__legacy':'');
+  if(cur==='__legacy')io.push(['__legacy','verpfändet (ohne Zuordnung)']);
+  h+=fld('Verpfändet gegen Liegenschaft',sel('assets',a,'pledgedTo',io,a.id,false,cur));
+ }else if(t==='immo'){
+  h+=fld('Nutzung',sel('assets',a,'use',[['own','Selbstbewohnt (Eigenmietwert)'],['rent','Vermietet'],['usufruct','Nutzniessung/Wohnrecht Dritter (nicht bei Ihnen steuerbar)']],a.id,true));
+  h+=fld('Verkehrswert (Marktwert)',nIn('assets',a,'value',a.id,'CHF',true));
+  h+=fld('Steuerwert',nIn('assets',a,'steuerwert',a.id,'CHF',true),'Leer = 70 % des Verkehrswerts.');
+  if(a.use==='rent')h+=fld('Netto-Mieteinnahmen p. a.',nIn('assets',a,'rent',a.id,'CHF',true));
+  else if(a.use!=='usufruct')h+=fld('Eigenmietwert p. a.',nIn('assets',a,'emw',a.id,'CHF',true));
+  h+=fld('Wertentwicklung p. a.',nIn('assets',a,'growth',a.id,'%'));
+  h+=fld('Anlagekosten (Kaufpreis + wertvermehrende Investitionen)',nIn('assets',a,'cost',a.id,'CHF',true),'Basis für den steuerbaren Gewinn bei einem Verkauf.');
+  h+=fld('Lage der Liegenschaft (Kanton)',sel('assets',a,'ggCanton',[['','Wohnkanton']].concat(CANTONS.map(function(c){return [c[0],c[1]]})),a.id));
+  if(a.use==='own')h+=fld('Rolle der Liegenschaft',sel('assets',a,'home',[['','automatisch (erste selbstbewohnte = Hauptwohnsitz)'],['main','Hauptwohnsitz'],['second','Zweit-/Ferienwohnung']],a.id));
+ }else if(t==='erbe'||t==='scheid'){
+  h+=fld(t==='erbe'?'Erwarteter Betrag (brutto)':'Erwarteter Betrag',nIn('assets',a,'value',a.id,'CHF',true));
+  h+=fld('Anteil (z. B. Teil-Erbschaft)',nIn('assets',a,'share',a.id,'%'),'100 % = ganzer Betrag.');
+  h+=fld('Erbschaftssteuer',nIn('assets',a,'taxPct',a.id,'%'),'Direkte Nachkommen: i. d. R. 0 %. Je nach Kanton unterschiedlich.');
+  h+=fld('Zufluss im Alter',nIn('assets',a,'arrive',a.id,'Jahre'),'Leer = bei Pensionierung.');
+ }else{
+  h+=fld('Wert heute',nIn('assets',a,'value',a.id,'CHF',true));
+  h+=fld('Wertentwicklung p. a. bis Pensionierung',nIn('assets',a,'growth',a.id,'%'));
+ }
+ h+='</div>';
+ if(['bank','wp','krypto','lv','fz','geschaeft','uebrig'].indexOf(t)>=0)h+=chk('assets',a,'avail',t==='fz'?'Als Kapital im Ruhestand verfügbar (z. B. Verkauf)':'Für Entnahme im Ruhestand verfügbar',a.id);
+ return h+'</div>';
+}
+function assetSection(types,title,lead,na,naLabel){
+ var h=secH(title,lead);
+ var list=S.assets.filter(function(a){return types.indexOf(a.type)>=0});
+ if(na)h+='<div class="note">'+chk('na',S.ff.na,na,naLabel,null,true)+'</div>';
+ if(na&&S.ff.na[na]&&!list.length)return h;
+ list.forEach(function(a){h+=assetCard(a)});
+ h+='<div class="row"><select id="addType" style="width:auto;max-width:420px">'+types.map(function(t){return '<option value="'+t+'">'+esc(AT[t].l)+'</option>'}).join('')+'</select><button data-act="addAsset">+ Hinzufügen</button></div>';
+ return h;
+}
+function vVorsorge(){return assetSection(['pk','s3a'],'Vorsorge (Pensionskasse, Säule 3a)','Altersguthaben und Rente laut Vorsorgeausweis, 3a-Konten pro Person.','vorsorge','Keine Pensionskasse / Säule 3a vorhanden')}
+function vVermoegen(){return assetSection(['bank','wp','krypto','lv','fz','geschaeft','uebrig','erbe','scheid'],'Vermögen','Werte heute in CHF. Liegenschaften und Vorsorge folgen in eigenen Schritten.')}
+function vImmo(){
+ return assetSection(['immo'],'Liegenschaften','Eigenheim, Ferienwohnung, Renditeobjekte. '+D('Hypotheken erfasst Du im Schritt «Kredite & Schulden».','Hypotheken erfassen Sie im Schritt «Kredite & Schulden».'),'immo','Keine Liegenschaften vorhanden');
+}
+function debtCard(d){
+ var h='<div class="card"><div class="top">'+tIn('debts',d,'name',d.id)+'<span class="tag">'+esc(DT[d.type]?DT[d.type].l.split(' (')[0].split(' /')[0]:d.type)+'</span><button class="x" data-act="del" data-o="debts" data-id="'+d.id+'" title="Entfernen">×</button></div><div class="grid">';
+ if(d.type==='hypo'){
+  h+=fld('Hypothekarbetrag',nIn('debts',d,'amount',d.id,'CHF',true));
+  h+=fld('Effektiver Zinssatz',nIn('debts',d,'rate',d.id,'%'));
+  h+=fld('Amortisation p. a. (Info)',nIn('debts',d,'amort',d.id,'CHF',true));
+  h+=fld('Liegenschaft',sel('debts',d,'immoId',[['','nicht zugeordnet']].concat(immos().map(function(x){return [String(x.id),x.name]})),d.id,false,d.immoId?String(d.immoId):''));
+ }else if(d.type==='andere'){
+  h+=fld('Betrag',nIn('debts',d,'amount',d.id,'CHF',true));
+ }else{
+  h+=fld('Restschuld / Restwert',nIn('debts',d,'amount',d.id,'CHF',true));
+  h+=fld('Monatliche Rate',nIn('debts',d,'monthly',d.id,'CHF',true));
+  h+=fld('Restlaufzeit',nIn('debts',d,'months',d.id,'Monate'),'Zählt im Ruhestand nur bis zum Ende der Laufzeit. Leer = läuft weiter.');
+ }
+ return h+'</div></div>';
+}
+function vKredite(){
+ var h=secH('Kredite & Schulden','Stand bei Pensionierung bzw. heute. Hypotheken fliessen in die Tragbarkeit, Leasing und Konsumkredite als laufende Belastung.');
+ h+='<div class="note">'+chk('na',S.ff.na,'kredite','Keine Kredite oder Schulden vorhanden',null,true)+'</div>';
+ if(S.ff.na.kredite&&!S.debts.length)return h;
+ S.debts.forEach(function(d){h+=debtCard(d)});
+ h+='<div class="row"><select id="addDebt" style="width:auto;max-width:420px">'+Object.keys(DT).map(function(t){return '<option value="'+t+'">'+esc(DT[t].l)+'</option>'}).join('')+'</select><button data-act="addDebt">+ Hinzufügen</button></div>';
+ return h;
+}
+function budgetTotals(){var m=0;S.budget.forEach(function(b){if(b.tax)return;var a=N(b.amount);m+=b.period==='yearly'?a/12:a});return m}
+function vBudget(){
+ var h=secH('Budget im Ruhestand','Erwartete Ausgaben ohne Hypothekarzins und Steuern, in heutigen Franken. Leere Positionen zählen als 0.');
+ h+='<table><thead><tr><th>Position</th><th style="width:150px">Kategorie</th><th style="width:130px">Betrag</th><th style="width:110px">Rhythmus</th><th style="width:34px"></th></tr></thead><tbody>';
+ S.budget.forEach(function(b){
+  if(b.tax){h+='<tr><td><b>'+esc(b.name)+'</b></td><td class="h">'+esc(b.cat)+'</td><td class="h" colspan="3">'+D('Wird von der Rentenplanung berechnet, keine Eingabe nötig.','Wird später von uns berechnet, keine Eingabe nötig.')+'</td></tr>';return}
+  h+='<tr><td>'+tIn('budget',b,'name',b.id)+'</td><td>'+sel('budget',b,'cat',CATS.map(function(c){return [c,c]}),b.id)+'</td><td><input type="number" step="any" inputmode="decimal" '+B('budget',b.id,'amount','num')+' value="'+(b.amount===0?'':esc(b.amount))+'"></td><td>'+sel('budget',b,'period',[['monthly','pro Monat'],['yearly','pro Jahr']],b.id)+'</td><td><button class="x" data-act="del" data-o="budget" data-id="'+b.id+'" title="Entfernen">×</button></td></tr>';
+ });
+ h+='</tbody></table><div class="row" style="margin-top:10px"><button data-act="addBud">+ Position hinzufügen</button><span class="sp"></span><span id="btot"></span></div>';
+ return h;
+}
+var ST_L=[['offen','Offen'],['angefragt','Angefragt'],['vorhanden','Liegt vor'],['entfaellt','Nicht nötig']];
+function docItems(){
+ var p2=hasP2(),L=[];
+ function per(k,l,h){L.push({k:k+'_p1',l:l+(p2?' – Person 1':''),h:h});if(p2)L.push({k:k+'_p2',l:l+' – Person 2',h:h})}
+ per('ahv_ik','AHV: Auszug aus dem Individuellen Konto (IK)','Bei der Ausgleichskasse bestellen; zeigt Beitragsjahre und Lücken.');
+ per('ahv_vor','AHV: Rentenvorausberechnung','Liefert die Rentenbeträge für den Schritt «Pensionierung & AHV».');
+ per('pk_ausweis','Pensionskasse: aktueller Vorsorgeausweis','Altersguthaben, Altersrente, Umwandlungssatz, Stand.');
+ per('pk_reglement','Pensionskasse: Reglement bzw. Merkblatt zum Kapitalbezug','Frist und Form für den Kapitalbezug laut Reglement der Kasse prüfen.');
+ L.push({k:'s3a',l:'Säule 3a: Kontoauszüge aller Konten',h:'Saldo, Bank-/Stiftungsstelle, allfällige Verpfändung.'});
+ L.push({k:'steuer',l:'Letzte Steuerveranlagung und Steuererklärung',h:'Steuerbares Einkommen und Vermögen, Steuerwerte, Abzüge.'});
+ L.push({k:'konten',l:'Konto- und Depotauszüge, Wertschriftenverzeichnis',h:'Möglichst mit aktuellem Stichtag.'});
+ var hasT=function(t){return S.assets.some(function(a){return a.type===t})};
+ if(hasT('immo'))L.push({k:'immo',l:'Liegenschaften: Steuerwert-Verfügung bzw. Schätzung',h:'Verkehrswert, Steuerwert, Anlagekosten.'});
+ if(S.assets.some(function(a){return a.type==='immo'&&a.use==='rent'}))L.push({k:'miet',l:'Renditeobjekt: Mietverträge und Mietertragsabrechnung',h:'Netto-Mieteinnahmen und Leerstand.'});
+ if(S.debts.some(function(d){return d.type==='hypo'}))L.push({k:'hypo',l:'Hypothekarverträge mit Zinsablauf',h:'Betrag, Zinssatz, Laufzeit, Amortisation.'});
+ if(S.debts.some(function(d){return d.type==='leasing'||d.type==='konsum'}))L.push({k:'kredit',l:'Leasing- bzw. Kreditverträge',h:'Restschuld, Rate, Restlaufzeit.'});
+ if(hasT('lv'))L.push({k:'lv',l:'Policen der Lebens-/Rentenversicherungen',h:'Rückkaufswert, Ablauf, Auszahlungsform.'});
+ if(hasT('erbe')||hasT('scheid'))L.push({k:'erbe',l:'Unterlagen zur erwarteten Erbschaft bzw. Auszahlung',h:'Erbvertrag, Testament, Ehevertrag, Vereinbarungen.'});
+ L.push({k:'budget',l:'Ausgaben der letzten 12 Monate',h:'Kontoauszüge oder Haushaltsbudget als Basis für das Budget.'});
+ return L;
+}
+function docState(k){return (S.ff.unterlagen[k]||{}).s||'offen'}
+function vUnterlagen(){
+ if(KUNDE)return vUnterlagenK();
+ var L=docItems(),done=L.filter(function(i){var s=docState(i.k);return s==='vorhanden'||s==='entfaellt'}).length;
+ var h=secH('Unterlagen','Was liegt bereits vor, was fehlt noch? Die Checkliste wird mit der Kundendatei gespeichert.');
+ h+='<div class="note'+(done===L.length?' ok':'')+'" id="udone">'+done+' von '+L.length+' Unterlagen vollständig.</div>';
+ h+='<table><thead><tr><th>Unterlage</th><th style="width:140px">Status</th><th style="width:150px">Stand</th><th>Notiz</th></tr></thead><tbody>';
+ L.forEach(function(i){
+  var u=S.ff.unterlagen[i.k]||{};
+  h+='<tr><td><b>'+esc(i.l)+'</b><div class="h">'+esc(i.h)+'</div></td><td><select data-u="'+i.k+'" data-k="s" data-t="doc">'+ST_L.map(function(o){return '<option value="'+o[0]+'"'+(docState(i.k)===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></td><td><input type="date" data-u="'+i.k+'" data-k="date" data-t="doc" value="'+esc(u.date||'')+'"></td><td><input type="text" data-u="'+i.k+'" data-k="note" data-t="doc" value="'+esc(u.note||'')+'" placeholder="optional"></td></tr>';
+ });
+ return h+'</tbody></table>';
+}
+function totals(){
+ var t={liq:0,vor:0,immo:0,sonst:0,erb:0,debt:0};
+ S.assets.forEach(function(a){var v=N(a.value);
+  if(['bank','wp','krypto','lv','uebrig','geschaeft'].indexOf(a.type)>=0)t.liq+=v;
+  else if(a.type==='pk'||a.type==='s3a')t.vor+=v;
+  else if(a.type==='immo')t.immo+=v;
+  else if(a.type==='erbe'||a.type==='scheid')t.erb+=v*(a.share===''||a.share==null?100:N(a.share))/100;
+  else t.sonst+=v});
+ S.debts.forEach(function(d){t.debt+=N(d.amount)});
+ return t;
+}
+function hints(){
+ var p=S.profile,q=S.pension,H=[];
+ function w(txt,st,lvl){H.push({t:txt,s:st,l:lvl||'warn'})}
+ if(!String(p.name||'').trim())w('Bezeichnung des Haushalts fehlt. Sie wird zum Speichern benötigt.',1);
+ if(!p.birth1&&!isNum(p.age))w('Alter bzw. Geburtsmonat von Person 1 fehlt.',1);
+ if(hasP2()&&!p.birth2&&!isNum(p.partnerAge))w('Alter bzw. Geburtsmonat von Person 2 fehlt.',1);
+ if(!p.plz||!p.canton)w('Postleitzahl oder Steuerkanton fehlt.',1);
+ if(isNum(p.age)&&isNum(p.retireAge)&&N(p.retireAge)<N(p.age))w('Das Pensionierungsalter liegt unter dem heutigen Alter.',2);
+ if(isNum(p.lifeAge)&&isNum(p.retireAge)&&N(p.lifeAge)<=N(p.retireAge))w('Der Planungshorizont liegt nicht nach der Pensionierung.',2);
+ if(!isNum(q.ahv1))w('AHV-Rente von Person 1 fehlt: Die Rentenplanung setzt sonst die Standard-Maximalrente ein (Rentenvorausberechnung der AHV verwenden).',2,'info');
+ var mx=(S.base&&S.base.settings&&S.base.settings.ahvMax)||DEF_SETTINGS.ahvMax;
+ if(isNum(q.ahv1)&&N(q.ahv1)>mx&&q.inMode==='pay')w('AHV-Rente Person 1 liegt über der Maximalrente von '+fmt(mx)+'.',2);
+ if(!S.assets.some(function(a){return a.type==='pk'})&&!S.ff.na.vorsorge)w('Keine Pensionskasse erfasst.',3,'info');
+ S.assets.forEach(function(a){
+  if(a.type==='pk'&&N(a.value)>0&&!N(a.rente))w('«'+a.name+'»: Altersrente p. a. fehlt (Vorsorgeausweis).',3);
+  if(a.type==='pk'&&a.person==='p2'&&!hasP2())w('«'+a.name+'» ist Person 2 zugeordnet, es gibt aber nur eine Person.',3);
+  if(a.type==='immo'&&a.use==='rent'&&!N(a.rent))w('«'+a.name+'»: Netto-Mieteinnahmen fehlen.',5);
+  if(a.type==='immo'&&!N(a.value))w('«'+a.name+'»: Verkehrswert fehlt.',5);
+  if(a.pledgedTo&&!S.assets.some(function(x){return String(x.id)===String(a.pledgedTo)}))w('«'+a.name+'»: verpfändete Liegenschaft existiert nicht mehr.',3);
+ });
+ S.debts.forEach(function(d){
+  if(d.type==='hypo'&&N(d.amount)>0&&!d.immoId)w('«'+d.name+'» ist keiner Liegenschaft zugeordnet.',6);
+  if(d.immoId&&!S.assets.some(function(x){return String(x.id)===String(d.immoId)}))w('«'+d.name+'»: zugeordnete Liegenschaft existiert nicht mehr.',6);
+  if(d.type==='hypo'&&N(d.amount)>0&&!N(d.rate))w('«'+d.name+'»: Zinssatz fehlt.',6);
+ });
+ if(immos().length===0&&S.debts.some(function(d){return d.type==='hypo'&&N(d.amount)>0}))w('Hypothek erfasst, aber keine Liegenschaft.',5);
+ if(budgetTotals()<=0)w('Das Budget ist noch leer.',7);
+ return H;
+}
+function vCheck(){
+ var t=totals(),h=secH('Prüfen & Speichern','Kurzer Überblick und Hinweise. Hinweise sind nicht verbindlich: Du kannst trotzdem speichern.');
+ h+='<div class="kpi"><div><small>Liquidität & Anlagen</small><b>'+chf(t.liq)+'</b></div><div><small>Pensionskasse & 3a</small><b>'+chf(t.vor)+'</b></div><div><small>Liegenschaften (Verkehrswert)</small><b>'+chf(t.immo)+'</b></div><div><small>Erwartungen (netto Anteil)</small><b>'+chf(t.erb)+'</b></div><div><small>Schulden</small><b>'+chf(t.debt)+'</b></div><div><small>Budget pro Monat</small><b>'+chf(budgetTotals())+'</b></div></div>';
+ if(S.ff.quelle==='kunde')h+='<div class="note">Diese Datei stammt aus der Kundenversion. Die Angaben sind ungeprüft.</div>';
+ var UK=Object.keys(S.ff.unknown||{});
+ if(UK.length)h+='<div class="note warn"><b>Als «weiss ich nicht» markiert ('+UK.length+'):</b><ul style="margin:6px 0 0;padding-left:18px">'+UK.map(function(x){return '<li>'+esc(S.ff.unknown[x])+'</li>'}).join('')+'</ul></div>';
+ var H=hints();
+ if(!H.length)h+='<div class="note ok">Keine offenen Hinweise.</div>';
+ else H.forEach(function(x){h+='<div class="hint '+(x.l==='info'?'info':'')+'" data-act="goto" data-s="'+x.s+'"><span>'+(x.l==='info'?'ℹ':'⚠')+'</span><span>'+esc(x.t)+'</span></div>'});
+ h+='<div class="f" style="margin-top:14px"><label>Notiz zum Kunden (wird mitgespeichert, in der Rentenplanung nicht sichtbar)</label><textarea rows="3" data-o="ff" data-k="notiz" data-t="text">'+esc(S.ff.notiz)+'</textarea></div>';
+ h+='<div class="row" style="margin-top:8px"><button class="pri" data-act="save">Speichern (JSON)</button>'+(window.showDirectoryPicker?'<button data-act="dir2">'+(dirHandle?'Ordner: '+esc(dirHandle.name)+' (ändern)':'Speicherordner wählen …')+'</button>':'')+'</div>';
+ h+='<p class="lead" style="margin-top:12px">Ohne Ordnerwahl lädt der Browser die Datei herunter. Danach in der Rentenplanung: Tab «Kunden» → «Wiederherstellen» → «Einzelne Dateien einlesen» → Kunde auswählen → «Laden».</p>';
+ return h;
+}
+var VIEWS={start:vStart,haushalt:vHaushalt,pension:vPension,vorsorge:vVorsorge,vermoegen:vVermoegen,immo:vImmo,kredite:vKredite,budget:vBudget,unterlagen:vUnterlagen,check:vCheck,abschluss:vAbschluss};
+
+/* ---------- Status der Schritte ---------- */
+function stepStatus(id){
+ var p=S.profile,q=S.pension,has=function(ts){return S.assets.some(function(a){return ts.indexOf(a.type)>=0})};
+ if(id==='haushalt'){var need=[p.name,(p.birth1||isNum(p.age)),p.plz,p.canton];if(hasP2())need.push(p.birth2||isNum(p.partnerAge));var n=need.filter(Boolean).length;return n===need.length?'ok':(n?'part':'')}
+ if(id==='pension'){if(isNum(q.ahv1)&&isNum(p.retireAge))return 'ok';return (isNum(q.ahv1)||S.incomes.length)?'part':''}
+ if(id==='vorsorge'){if(S.ff.na.vorsorge)return 'ok';var pk=S.assets.filter(function(a){return a.type==='pk'});if(pk.length&&pk.every(function(a){return N(a.value)>0&&N(a.rente)>0}))return 'ok';return has(['pk','s3a'])?'part':''}
+ if(id==='vermoegen'){return has(['bank','wp','krypto','lv','fz','geschaeft','uebrig','erbe','scheid'])?'ok':''}
+ if(id==='immo'){return (S.ff.na.immo||has(['immo']))?'ok':''}
+ if(id==='kredite'){return (S.ff.na.kredite||S.debts.length)?'ok':''}
+ if(id==='budget'){var s=budgetTotals();return s>0?'ok':''}
+ if(id==='unterlagen'){var L=docItems(),d=L.filter(function(i){var s2=docState(i.k);return s2==='vorhanden'||s2==='entfaellt'}).length;return d===L.length?'ok':(d?'part':'')}
+ return '';
+}
+function updNav(){
+ var nav=document.getElementById('nav');
+ if(nav.children.length!==STEPS.length){
+  nav.innerHTML=STEPS.map(function(s,i){return '<button class="st" data-act="step" data-i="'+i+'"><span class="no"></span>'+esc(s.t)+'</button>'}).join('');
+ }
+ STEPS.forEach(function(s,i){var b=nav.children[i],st=stepStatus(s.id);var c='st '+(i===step?'on ':'')+st;if(b.className!==c)b.className=c;var t=st==='ok'?'✓':String(i);var sp=b.firstChild;if(sp.textContent!==t)sp.textContent=t});
+ document.getElementById('b-prev').style.visibility=step===0?'hidden':'visible';
+ document.getElementById('b-next').style.visibility=step===STEPS.length-1?'hidden':'visible';
+}
+function renderWho(){
+ var n=String(S.profile.name||'').trim();
+ document.getElementById('who').innerHTML='<b>'+(n?esc(n):'ohne Namen')+'</b>'+(S.dirty?'<span class="dirty">ungespeichert</span>':'');
+ document.title=(n?n+' · ':'')+D('Factfinder · Rentenplanung','Vorsorgeplanung · Ihre Angaben');
+}
+function render(keepScroll){
+ var y=window.scrollY;
+ document.getElementById('main').innerHTML=VIEWS[STEPS[step].id]();
+ updNav();renderWho();updBudTot();
+ if(keepScroll)window.scrollTo(0,y);
+}
+function updBudTot(){var e=document.getElementById('btot');if(e){var m=budgetTotals();e.innerHTML='Total: <b>'+chf(m)+'</b> pro Monat · <b>'+chf(m*12)+'</b> pro Jahr'}}
+
+/* ---------- Bearbeiten ---------- */
+function getObj(el){
+ var o=el.dataset.o;if(!o)return null;
+ if(o==='na')return S.ff.na;if(o==='ff')return S.ff;
+ var t=S[o];if(Array.isArray(t)){return t.find(function(x){return String(x.id)===el.dataset.id})}
+ return t;
+}
+function touch(){S.dirty=true;saveDraft();renderWho();updNav()}
+function onEdit(e){
+ var el=e.target;
+ if(el.dataset&&el.dataset.p2){if(e.type==='change'){S.ff.p2=el.checked;touch();render(true)}return}
+ if(!el.dataset||(!el.dataset.k&&!el.dataset.unk))return;
+ var k=el.dataset.k,t=el.dataset.t;
+ if(el.dataset.unk){
+  if(e.type!=='change')return;
+  var uf=el.closest('.f'),ui=uf&&uf.querySelector('input[type=number]');
+  if(el.checked){
+   var cd=el.closest('.card'),nm=cd&&cd.querySelector('.top input')?cd.querySelector('.top input').value:'',lb=uf.querySelector('label')?uf.querySelector('label').textContent:'';
+   S.ff.unknown[el.dataset.unk]=(nm?nm+': ':'')+lb;
+   if(ui){var uo=getObj(ui);if(uo)uo[ui.dataset.k]='';ui.value='';ui.disabled=true;var ufh=ui.parentNode.nextElementSibling;if(ufh&&ufh.className==='fh')ufh.textContent=''}
+  }else{delete S.ff.unknown[el.dataset.unk];if(ui)ui.disabled=false}
+  touch();return;
+ }
+ if(el.readOnly)return;
+ if(el.dataset.u){
+  var u=S.ff.unterlagen[el.dataset.u]||(S.ff.unterlagen[el.dataset.u]={});
+  if(t==='docchk'){if(e.type!=='change')return;u.s=el.checked?'vorhanden':'offen';touch();return}
+  u[k]=el.value;
+  if(k==='s'&&el.value==='vorhanden'&&!u.date){u.date=new Date().toISOString().slice(0,10);var di=el.closest('tr').querySelector('input[type=date]');if(di)di.value=u.date}
+  touch();var L=docItems(),d=L.filter(function(i){var s=docState(i.k);return s==='vorhanden'||s==='entfaellt'}).length,n=document.getElementById('udone');if(n){n.textContent=d+' von '+L.length+' Unterlagen vollständig.';n.className='note'+(d===L.length?' ok':'')}
+  return;
+ }
+ var obj=getObj(el);if(!obj)return;
+ var v;
+ if(t==='num'){v=el.value===''?'':Number(el.value);if(typeof v==='number'&&isNaN(v))v=''}
+ else if(t==='bool'){if(e.type!=='change')return;v=el.checked}
+ else if(t==='month'){if(e.type!=='change')return;var pm=parseMonth(el.value);if(pm===null){el.style.outline='2px solid var(--neg)';return}el.style.outline='';v=pm;el.value=pm?dispMonth(pm):''}
+ else if(t==='sel'){if(e.type!=='change')return;v=el.value}
+ else v=el.value;
+ if(el.dataset.o==='assets'&&k==='pledgedTo'){
+  if(v==='__legacy')return;
+  if(v){obj.pledgedTo=v;obj.pledged=true}else{delete obj.pledgedTo;obj.pledged=false}
+ }else if(el.dataset.o==='assets'&&(k==='home'||k==='ggCanton')){ if(v)obj[k]=v;else delete obj[k] }
+ else if(el.dataset.o==='debts'&&k==='immoId'){ if(v)obj.immoId=v;else delete obj.immoId }
+ else obj[k]=v;
+ if(el.dataset.o==='profile'){
+  if(k==='birth1'||k==='birth2'){
+   var ak=k==='birth1'?'age':'partnerAge',ai=document.getElementById(k==='birth1'?'age1':'age2');
+   if(v){obj[ak]=ageFrom(v)}
+   if(ai){ai.value=obj[ak]===undefined?'':obj[ak];if(v)ai.setAttribute('readonly','');else ai.removeAttribute('readonly')}
+  }
+ }
+ if(t==='num'){var fh=el.parentNode.nextElementSibling;if(fh&&fh.className==='fh')fh.textContent=(v===''?'':chf(v))}
+ touch();updBudTot();
+ if(KUNDE&&k==='name'&&el.dataset.o==='profile')updFn();
+ if(el.dataset.rr)render(true);
+}
+document.addEventListener('input',onEdit);
+document.addEventListener('change',onEdit);
+
+function addAsset(t){
+ var d=AT[t],a={id:S.nextId++,type:t,name:d.n,value:0,growth:d.g,avail:true,color:PAL[S.assets.length%PAL.length]};
+ if(t==='pk'){a.name='Pensionskasse Person 1';a.rente=0;a.person='p1'}
+ if(t==='s3a'){a.name='Säule 3a Person 1';a.person='p1'}
+ if(t==='immo'){a.use='own';a.steuerwert='';a.emw=0;a.rent=0}
+ if(t==='erbe'||t==='scheid'){a.share=100;a.taxPct=0;a.arrive=isNum(S.profile.retireAge)?N(S.profile.retireAge):65}
+ S.assets.push(a);
+}
+function addDebt(t){
+ var d={id:S.nextId++,type:t,name:DT[t].n,amount:0,rate:t==='hypo'?2:0,monthly:0,amort:0,pay:0};
+ S.debts.push(d);
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+ if(a==='step'){go(+b.dataset.i)}
+ else if(a==='goto'){go(+b.dataset.s)}
+ else if(a==='del'){
+  var arr=S[b.dataset.o],i=arr.findIndex(function(x){return String(x.id)===b.dataset.id});if(i<0)return;
+  var x=arr[i];if(b.dataset.o!=='budget'&&!confirm('«'+(x.name||'Position')+'» entfernen?'))return;
+  arr.splice(i,1);Object.keys(S.ff.unknown).forEach(function(kk){if(kk.indexOf(b.dataset.o+'.'+b.dataset.id+'.')===0)delete S.ff.unknown[kk]});
+  if(b.dataset.o==='assets'){S.debts.forEach(function(d){if(String(d.immoId)===String(x.id))delete d.immoId});S.assets.forEach(function(s){if(String(s.pledgedTo)===String(x.id)){delete s.pledgedTo;s.pledged=false}})}
+  touch();render(true);
+ }
+ else if(a==='addAsset'){addAsset(document.getElementById('addType').value);touch();render(true)}
+ else if(a==='addDebt'){addDebt(document.getElementById('addDebt').value);touch();render(true)}
+ else if(a==='addInc'){S.incomes.push({id:S.nextId++,name:'Neue Einkunft',amount:0,fromAge:isNum(S.profile.retireAge)?N(S.profile.retireAge):65,toAge:'',taxable:true});touch();render(true)}
+ else if(a==='addBud'){S.budget.push({id:S.nextId++,name:'Neue Position',cat:'Sonstiges',period:'monthly',amount:'',tax:false});touch();render(true)}
+ else if(a==='new'){if(S.dirty&&!confirm('Ungespeicherte Änderungen verwerfen und neu beginnen?'))return;S=newState();step=1;render()}
+ else if(a==='open'){document.getElementById('fi').click()}
+ else if(a==='dir'||a==='dir2'){pickDir()}
+ else if(a==='pick'){openFromList(+b.dataset.i)}
+ else if(a==='draft'){restoreDraft()}
+ else if(a==='save'){saveFile()}
+});
+document.addEventListener('change',function(e){
+ if(e.target.id==='fi'&&e.target.files&&e.target.files[0]){
+  var f=e.target.files[0],r=new FileReader();
+  r.onload=function(){tryLoad(r.result,f.name)};r.readAsText(f);e.target.value='';
+ }
+});
+async function tryLoad(text,name){
+ try{
+  var o=JSON.parse(text);
+  if(o&&o.format==='factfinder-enc'){
+   if(!(window.crypto&&crypto.subtle)){alert('Dieser Browser unterstützt die Verschlüsselung nicht.');return}
+   var pw=await askPw(D('Passwort für «'+(name||'Datei')+'»','Passwort der Datei'));
+   if(pw===null)return;
+   try{o=JSON.parse(await decryptEnv(o,pw))}catch(e){alert('Passwort falsch oder Datei beschädigt.');return}
+  }else if(KUNDE){alert('Bitte öffnen Sie hier nur eine verschlüsselte Datei (.ffenc).');return}
+  if(S.dirty&&!confirm('Ungespeicherte Änderungen werden ersetzt. Fortfahren?'))return;
+  loadObj(o);S.fileName=name||'';step=1;render();
+ }catch(err){alert('Datei konnte nicht geladen werden: '+err.message)}
+}
+function go(i){step=Math.max(0,Math.min(STEPS.length-1,i));render();window.scrollTo(0,0)}
+document.getElementById('b-prev').onclick=function(){go(step-1)};
+document.getElementById('b-next').onclick=function(){go(step+1)};
+document.getElementById('b-save').onclick=function(){if(KUNDE){go(STEPS.length-1)}else saveFile()};
+
+/* ---------- Speichern / Laden ---------- */
+function build(){
+ var now=new Date(),base=S.base?clone(S.base):{},name=String(S.profile.name||'').trim();
+ var meta={name:name,savedAt:now.toISOString(),local:pad(now.getDate())+'.'+pad(now.getMonth()+1)+'.'+now.getFullYear()+' '+pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds()),date:now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate()),time:pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds()),app:APP};
+ var ZERO={value:1,growth:1,rente:1,emw:1,rent:1,taxPct:1,amount:1,rate:1,monthly:1,amort:1,pay:1};
+ function fixNums(o,skip){var r=clone(o);Object.keys(r).forEach(function(k){if(ZERO[k]&&(r[k]===''||r[k]==null)&&!(skip&&skip[k]))r[k]=0;if(k==='share'&&(r[k]===''||r[k]==null))r[k]=100;if(r[k]===undefined)delete r[k]});return r}
+ var prof=Object.assign({},base.profile||{},clone(S.profile));
+ prof.name=name;
+ if(prof.birth1)prof.age=ageFrom(prof.birth1)===''?prof.age:ageFrom(prof.birth1);
+ if(prof.birth2)prof.partnerAge=ageFrom(prof.birth2)===''?prof.partnerAge:ageFrom(prof.birth2);
+ ['age','partnerAge','retireAge','lifeAge'].forEach(function(k){if(isNum(prof[k]))prof[k]=Number(prof[k])});
+ var pens=Object.assign({},base.pension||{},clone(S.pension));
+ ['ahv1','ahv2','ahv1Age','ahv2Age'].forEach(function(k){if(isNum(pens[k]))pens[k]=Number(pens[k]);else if(k.slice(-3)==='Age'&&!(base.pension&&k in base.pension))delete pens[k]});
+ if(!hasP2()&&!(base.pension&&base.pension.ahv2Start)){pens.ahv2Start=pens.ahv2Start||''}
+ var out=Object.assign({},base);
+ var sets=base.settings&&typeof base.settings==='object'?base.settings:Object.assign({},DEF_SETTINGS,{year:now.getFullYear()});
+ if(!isNum(pens.ahv1))pens.ahv1=N(sets.ahvMax);
+ if(!isNum(pens.ahv2))pens.ahv2=0;
+ var ordered={};ordered.meta=meta;ordered.v=base.v||1;ordered.nextId=Math.max(S.nextId,+base.nextId||0);ordered.profile=prof;ordered.settings=sets;ordered.pension=pens;
+ Object.keys(out).forEach(function(k){if(!(k in ordered))ordered[k]=out[k]});
+ out=ordered;
+ out.budget=S.budget.map(function(b){var r=clone(b);var bb=(base.budget||[]).find(function(x){return x.id===b.id});r.amount=(r.amount===''||r.amount==null)?((bb&&bb.amount==='')?'':0):Number(r.amount);return r});
+ out.assets=S.assets.map(function(a){return fixNums(a)});
+ out.debts=S.debts.map(function(d){var r=fixNums(d);if(r.months===''||r.months==null)delete r.months;return r});
+ out.incomes=S.incomes.map(function(x){var r=clone(x);r.amount=N(r.amount);return r});
+ out.factfinder={schemaVersion:1,app:'Factfinder',p2:hasP2(),quelle:KUNDE?'kunde':(S.ff.quelle||'berater'),savedAt:meta.savedAt,unterlagen:clone(S.ff.unterlagen),na:clone(S.ff.na),unknown:clone(S.ff.unknown||{}),notiz:KUNDE?'':(S.ff.notiz||'')};
+ return {obj:out,meta:meta};
+}
+function fileName(meta){
+ var n=meta.name.replace(/&/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')||'ohne-name';
+ return 'rentenplanung-'+n+'-'+meta.date+'_'+meta.time.replace(/:/g,'')+'.json';
+}
+async function saveFile(){
+ if(!String(S.profile.name||'').trim()){alert('Bitte zuerst eine Bezeichnung des Haushalts eingeben (Schritt «Haushalt»).');go(1);return}
+ var r=build(),txt=JSON.stringify(r.obj,null,1),fn=fileName(r.meta);
+ try{
+  if(dirHandle){
+   var fh=await dirHandle.getFileHandle(fn,{create:true}),w=await fh.createWritable();await w.write(txt);await w.close();
+   done('Gespeichert im Ordner «'+dirHandle.name+'»: '+fn);
+  }else{
+   var bl=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+   done('Heruntergeladen: '+fn);
+  }
+ }catch(err){alert('Speichern fehlgeschlagen: '+err.message)}
+ function done(msg){
+  S.dirty=false;S.base=clone(r.obj);S.fileName=fn;try{localStorage.removeItem('ff_draft')}catch(e){}
+  renderWho();toast(msg);
+ }
+}
+function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:70px;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;z-index:20;max-width:90vw';document.body.appendChild(t);setTimeout(function(){t.remove()},3800)}
+async function pickDir(){
+ try{
+  dirHandle=await window.showDirectoryPicker({mode:'readwrite'});dirList=null;render();
+  var res={};
+  for await(var ent of dirHandle.values()){
+   if(ent.kind!=='file'||!/\.json$/i.test(ent.name))continue;
+   try{var f=await ent.getFile();var o=JSON.parse(await f.text());
+    if(!o||!o.profile||!o.meta||!o.meta.name)continue;
+    var key=o.meta.name;
+    if(!res[key]||(o.meta.savedAt||'')>(res[key].savedAt||''))res[key]={name:o.meta.name,savedAt:o.meta.savedAt||'',local:o.meta.local||'',app2:o.meta.app===APP?'':(o.meta.app||''),handle:ent};
+   }catch(e){}
+  }
+  dirList=Object.keys(res).map(function(k){return res[k]}).sort(function(a,b){return (b.savedAt||'').localeCompare(a.savedAt||'')});
+  render();
+ }catch(err){if(err&&err.name!=='AbortError')alert('Ordner konnte nicht gelesen werden: '+err.message)}
+}
+async function openFromList(i){
+ try{var f=await dirList[i].handle.getFile();tryLoad(await f.text(),f.name)}catch(err){alert('Datei konnte nicht gelesen werden: '+err.message)}
+}
+function saveDraft(){
+ if(KUNDE)return;
+ try{var r=build();localStorage.setItem('ff_draft',JSON.stringify({ts:new Date().toLocaleString('de-CH'),obj:r.obj,step:step}))}catch(e){}
+}
+function restoreDraft(){
+ try{var d=JSON.parse(localStorage.getItem('ff_draft'));loadObj(d.obj);S.dirty=true;step=1;render()}catch(e){alert('Entwurf konnte nicht geladen werden.')}
+}
+window.addEventListener('beforeunload',function(e){if(S&&S.dirty){e.preventDefault();e.returnValue=''}});
+
+
+/* ---------- Verschlüsselung (AES-256-GCM, Schlüssel per PBKDF2) ---------- */
+function b64e(u8){var s='',c=0x8000;for(var i=0;i<u8.length;i+=c)s+=String.fromCharCode.apply(null,u8.subarray(i,i+c));return btoa(s)}
+function b64d(t){var s=atob(t),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function deriveKey(pw,salt,iter,usage){
+ var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,[usage]);
+}
+async function encryptText(plain,pw){
+ var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=600000;
+ var key=await deriveKey(pw,salt,iter,'encrypt');
+ var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(plain));
+ return JSON.stringify({format:'factfinder-enc',v:1,kdf:'PBKDF2-SHA256',iter:iter,cipher:'AES-256-GCM',salt:b64e(salt),iv:b64e(iv),ct:b64e(new Uint8Array(ct))});
+}
+async function decryptEnv(env,pw){
+ var key=await deriveKey(pw,b64d(env.salt),env.iter,'decrypt');
+ var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(env.iv)},key,b64d(env.ct));
+ return new TextDecoder().decode(pt);
+}
+function askPw(msg){
+ return new Promise(function(res){
+  var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:center;justify-content:center';
+  ov.innerHTML='<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;width:min(420px,92vw)"><p style="margin:0 0 10px;font-weight:600">'+esc(msg)+'</p><input type="password" id="pwq" autocomplete="off" style="margin-bottom:12px"><div class="row" style="justify-content:flex-end"><button id="pwc">Abbrechen</button><button class="pri" id="pwo">OK</button></div></div>';
+  document.body.appendChild(ov);var i=ov.querySelector('#pwq');i.focus();
+  function done(v){ov.remove();res(v)}
+  ov.querySelector('#pwo').onclick=function(){done(i.value)};ov.querySelector('#pwc').onclick=function(){done(null)};
+  i.onkeydown=function(e){if(e.key==='Enter')done(i.value);if(e.key==='Escape')done(null)};
+ });
+}
+function slug(n){return String(n||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')||'ohne-name'}
+function encName(){var d=new Date();return 'Factfinder-'+slug(S.profile.name)+'-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.ffenc'}
+function updFn(){var e=document.getElementById('fn');if(e)e.textContent=encName()}
+function pwScore(p){var s=0;if(p.length>=12)s++;if(p.length>=16)s++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return s}
+document.addEventListener('input',function(e){
+ if(e.target.id==='pw1'){var p=e.target.value,sc=pwScore(p),b=document.getElementById('pwbar');if(b){b.style.width=(p.length?Math.min(100,sc*22):0)+'%';b.style.background=sc<2?'#e34948':(sc<4?'#eda100':'#1b7f4b')}var er=document.getElementById('e2');if(er)er.textContent='';var dn=document.getElementById('done');if(dn)dn.style.display='none'}
+ if(e.target.id==='pw2'){var er2=document.getElementById('e2');if(er2)er2.textContent=''}
+});
+document.addEventListener('change',function(e){
+ if(e.target.id==='pwshow'){['pw1','pw2'].forEach(function(id){var x=document.getElementById(id);if(x)x.type=e.target.checked?'text':'password'})}
+ if(e.target.id==='ok1'){var er=document.getElementById('e1');if(er)er.textContent=''}
+});
+async function sendMail(){
+ var f=window.__encFile,nm=String(S.profile.name||'').trim(),subj='Factfinder'+(nm?' von '+nm:''),body='Guten Tag\n\nanbei meine Angaben für die Vorsorgeplanung als verschlüsselte Datei'+(f?' ('+f.name+')':'')+'. Das Passwort teile ich Ihnen separat mit.\n\nFreundliche Grüsse\n'+nm;
+ try{
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:subj,text:body});return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ location.href='mailto:'+encodeURIComponent(MAIL_TO).replace('%40','@')+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+}
+async function saveEnc(){
+ var er=document.getElementById('e2'),pw=(document.getElementById('pw1')||{}).value||'',pw2=(document.getElementById('pw2')||{}).value||'';
+ if(!String(S.profile.name||'').trim()){er.textContent='Bitte geben Sie Ihren Namen ein.';return}
+ if(pw.length<12){er.textContent='Das Passwort braucht mindestens 12 Zeichen.';return}
+ if(pw!==pw2){er.textContent='Die beiden Passwörter stimmen nicht überein.';return}
+ if(!(window.crypto&&crypto.subtle)){er.textContent='Dieser Browser unterstützt die Verschlüsselung nicht.';return}
+ try{
+  var r=build(),txt=await encryptText(JSON.stringify(r.obj),pw),fn=encName();
+  window.__encFile=null;try{window.__encFile=new File([txt],fn,{type:'application/octet-stream'})}catch(e){}
+  var bl=new Blob([txt],{type:'application/octet-stream'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  S.dirty=false;renderWho();var dn=document.getElementById('done');if(dn){dn.style.display='block'}
+ }catch(err){er.textContent='Verschlüsseln fehlgeschlagen: '+err.message}
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.act==='saveEnc')saveEnc();
+ if(b.dataset.act==='mail')sendMail();
+ if(b.dataset.act==='startK'){var ok=document.getElementById('ok1');if(ok&&ok.checked)go(1);else{var er=document.getElementById('e1');if(er)er.textContent='Bitte bestätigen Sie zuerst den Hinweis.'}}
+});
+
+/* ---------- Kundenversion: Ansichten ---------- */
+function vStartK(){
+ var h='<h2 style="font-size:20px">Ihre Angaben für die Vorsorgeplanung</h2><p class="lead">Rund 20 bis 30 Minuten. Sie können jederzeit unterbrechen: Speichern Sie Ihren Zwischenstand verschlüsselt und machen Sie später mit «Verschlüsselte Datei öffnen» weiter.</p>';
+ h+='<div class="li"><span>🔒</span><span><b>Ihre Eingaben bleiben auf Ihrem Gerät.</b> Erst die verschlüsselte Datei, die Sie am Ende selbst speichern und senden, enthält Ihre Angaben.</span></div>';
+ h+='<div class="li"><span>?</span><span><b>Unsicher?</b> Wenn Sie einen Betrag nicht kennen, markieren Sie «weiss ich nicht». Das klären wir gemeinsam.</span></div>';
+ h+='<div class="li"><span>📄</span><span><b>Halten Sie bereit:</b> Vorsorgeausweis der Pensionskasse, AHV-Kontoauszug, letzte Steuerveranlagung und Hypothekarverträge.</span></div>';
+ h+='<details><summary>Hinweis zu Datenschutz und Haftung</summary><p>Diese Seite speichert Ihre Eingaben nur in Ihrem Browser und überträgt sie nicht. Die Datei, die Sie am Ende speichern, ist mit Ihrem Passwort verschlüsselt. Senden Sie das Passwort nicht zusammen mit der Datei. Es findet keine Beratung und keine Berechnung statt: Die Angaben dienen der Vorbereitung eines Gesprächs. Für die Richtigkeit Ihrer Angaben sind Sie selbst verantwortlich.</p></details>';
+ h+='<label class="chk" style="align-items:flex-start;margin:12px 0"><input type="checkbox" id="ok1" style="margin-top:4px"> <span>Ich habe den Hinweis zu Datenschutz und Haftung gelesen. Die Angaben dienen der Vorbereitung eines Gesprächs und sind keine Beratung.</span></label>';
+ h+='<div class="row"><button class="pri" data-act="startK">Starten →</button><button data-act="open">Verschlüsselte Datei öffnen …</button><input type="file" id="fi" accept=".ffenc" style="display:none"></div><div class="err" id="e1"></div>';
+ return h;
+}
+function vUnterlagenK(){
+ var L=docItems(),h=secH('Unterlagen','Diese Unterlagen helfen im Gespräch. Haken Sie ab, was Ihnen bereits vorliegt. Bitte senden Sie die Unterlagen nicht mit dieser Datei.');
+ L.forEach(function(i){h+='<label class="chk" style="align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border)"><input type="checkbox" data-u="'+i.k+'" data-k="s" data-t="docchk"'+(docState(i.k)==='vorhanden'?' checked':'')+' style="margin-top:4px"><span><b>'+esc(i.l)+'</b><div class="h">'+esc(i.h)+'</div></span></label>'});
+ return h;
+}
+function vAbschluss(){
+ var ids=['haushalt','pension','vorsorge','vermoegen','immo','kredite','budget','unterlagen'];
+ var filled=ids.filter(function(x){return stepStatus(x)==='ok'}).length,unk=Object.keys(S.ff.unknown||{}).length;
+ var h=secH('Verschlüsselt speichern',filled+' von '+ids.length+' Schritten ausgefüllt, '+unk+' Angaben mit «weiss ich nicht» markiert.');
+ h+='<div class="grid">'+fld('Ihr Name',tIn('profile',S.profile,'name',null,'Vorname Nachname'))+fld('Passwort (von Ihrem Berater mitgeteilt)','<input type="password" id="pw1" autocomplete="off" placeholder="mindestens 12 Zeichen"><div class="bar"><div id="pwbar"></div></div>')+fld('Passwort wiederholen','<input type="password" id="pw2" autocomplete="off">')+'</div>';
+ h+='<label class="chk"><input type="checkbox" id="pwshow"> Passwort anzeigen</label><div class="err" id="e2"></div>';
+ h+='<p class="h" style="margin:10px 0 4px">Dateiname</p><span class="mono" id="fn">'+esc(encName())+'</span>';
+ h+='<div style="margin-top:12px"><button class="pri" data-act="saveEnc">Verschlüsselte Datei speichern</button></div>';
+ h+='<div class="note" id="done" style="display:none;margin-top:12px"><b>Gespeichert.</b> Senden Sie die Datei nun an Ihren Berater. Das Passwort geben Sie nicht per E-Mail weiter.<div class="row" style="margin-top:8px"><button class="pri" data-act="mail">E-Mail mit Datei öffnen</button></div><div class="h" id="mailhint" style="margin-top:6px">Falls sich kein E-Mail-Fenster mit Anhang öffnet: Es öffnet sich eine leere E-Mail. Hängen Sie die soeben gespeicherte Datei dort an.</div></div>';
+ return h;
+}
+document.getElementById('h1').textContent=D('Factfinder','Vorsorgeplanung');
+document.getElementById('sub').textContent=D('Datenerfassung für die Rentenplanung Schweiz','Ihre Angaben');
+document.getElementById('foot').textContent=D('Der Factfinder erfasst Daten für die Rentenplanung. Er rechnet nicht und ersetzt keine Beratung. Alle Eingaben bleiben in Deinem Browser und in den von Dir gespeicherten Dateien.','Ihre Eingaben bleiben auf Ihrem Gerät, bis Sie die verschlüsselte Datei selbst speichern und senden. Diese Seite rechnet nicht und ersetzt keine Beratung.');
+if(KUNDE){
+ var TH=[['hell','Hell','#f5f4ef'],['sand','Sand','#e8d5b0'],['meer','Meer','#9fd0e6'],['salbei','Salbei','#a9d3b3'],['dunkel','Dunkel','#222220']],cur='hell';
+ try{var sv=localStorage.getItem('ff-theme');if(sv&&TH.some(function(t){return t[0]===sv}))cur=sv}catch(e){}
+ function setTh(n){cur=n;document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('ff-theme',n)}catch(e){}[].forEach.call(document.querySelectorAll('.th button'),function(b){b.classList.toggle('on',b.dataset.th===n)})}
+ var tb=document.createElement('div');tb.className='th';tb.innerHTML='<span>Farbwelt</span>'+TH.map(function(t){return '<button type="button" data-th="'+t[0]+'" title="'+t[1]+'" aria-label="Farbwelt '+t[1]+'" style="background:'+t[2]+'"></button>'}).join('');
+ document.querySelector('header').appendChild(tb);
+ tb.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTh(b.dataset.th)});
+ setTh(cur);
+}
+if(KUNDE)document.getElementById('b-save').textContent='Verschlüsselt speichern';
+S=newState();render();
+</script>
+</body></html>
